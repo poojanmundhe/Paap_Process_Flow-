@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>PAAP Process Flow</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F4F5F7; padding: 36px 32px 56px; color: #1C2B3A; }
+  h1 { text-align: center; font-size: 20px; font-weight: 700; color: #1C2B3A; margin-bottom: 4px; letter-spacing: 0.3px; }
+  .subtitle { text-align: center; font-size: 12.5px; color: #6B7C8D; font-style: italic; margin-bottom: 36px; }
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  /* Periodic band */
+  .periodic-band { width: 100%; max-width: 860px; background: #FDF6EC; border: 1.5px solid #C8965A; border-radius: 10px; padding: 14px 20px; margin-bottom: 28px; }
+  .periodic-band .band-label { font-size: 10px; font-weight: 700; color: #8B5E2E; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px; }
+  .periodic-band p { font-size: 12.5px; color: #5C4A30; line-height: 1.6; }
+  .periodic-band span { font-weight: 600; color: #7A4F1E; }
+
+  /* Step boxes */
+  .step { width: 100%; max-width: 860px; border-radius: 8px; padding: 14px 20px; }
+  .step-label { font-size: 10px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; margin-bottom: 4px; opacity: 0.75; }
+  .step-title { font-size: 14px; font-weight: 700; }
+  .step-sub { font-size: 12px; margin-top: 6px; line-height: 1.6; opacity: 0.88; }
+
+  .step-data   { background: #EAF0F8; border: 1.5px solid #7A9EC0; color: #1D3A5C; }
+  .step-load   { background: #ECF0F1; border: 1.5px solid #8E9EAB; color: #2C3E50; }
+  .step-model  { background: #EEF3EE; border: 1.5px solid #7A9E7A; color: #1C3A1C; }
+  .step-output { background: #EAF0F8; border: 1.5px solid #7A9EC0; color: #1D3A5C; }
+  .step-review { background: #F5EEE8; border: 1.5px solid #B8906A; color: #3D2B1A; }
+  .step-done   { background: #EEF3EE; border: 2px solid #4A7C59; color: #1C3A1C; }
+
+  /* Two-col data split */
+  .data-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .data-col { background: white; border-radius: 6px; padding: 12px 14px; border: 1px solid #C5D4E3; }
+  .data-col.ref { border-color: #C0CADA; }
+  .data-col-title { font-size: 11px; font-weight: 700; color: #2C5282; margin-bottom: 8px; }
+  .data-col.ref .data-col-title { color: #3D5166; }
+  .data-col ul { list-style: none; padding: 0; }
+  .data-col ul li { font-size: 12px; color: #344A5E; padding: 2px 0 2px 14px; position: relative; line-height: 1.5; }
+  .data-col ul li::before { content: '›'; position: absolute; left: 0; color: #7A9EC0; font-weight: 700; }
+
+  /* AHP-SGP explainer */
+  .method-explain { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; margin-bottom: 12px; }
+  .method-card { background: white; border-radius: 6px; padding: 11px 14px; border: 1px solid #B8CDB8; }
+  .method-card .mc-title { font-size: 11px; font-weight: 700; color: #2A5A2A; margin-bottom: 5px; letter-spacing: 0.3px; }
+  .method-card .mc-body { font-size: 11.5px; color: #3A4A3A; line-height: 1.55; }
+  .method-card .mc-body strong { color: #1C3A1C; }
+
+  /* Stages grid — no weights */
+  .stages-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 2px; }
+  .stage-card { border-radius: 6px; padding: 11px 8px; text-align: center; border: 1px solid transparent; }
+  .stage-card .stage-num { font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.65; margin-bottom: 5px; }
+  .stage-card .stage-name { font-size: 11px; font-weight: 700; line-height: 1.35; }
+  .s1 { background: #DDE8F4; border-color: #7A9EC0; color: #1D3A5C; }
+  .s2 { background: #E0EDE0; border-color: #7A9E7A; color: #1C3A1C; }
+  .s3 { background: #EDE8F4; border-color: #9A85C0; color: #2C1D5C; }
+  .s4 { background: #F4E8E8; border-color: #C08585; color: #5C1D1D; }
+  .s5 { background: #F4EDE0; border-color: #C0A07A; color: #5C3A1C; }
+  .s6 { background: #E0EDF4; border-color: #7AAAC0; color: #1D3A4C; }
+
+  .lock-note { margin-top: 10px; font-size: 11.5px; color: #5C6B7A; font-style: italic; text-align: center; }
+
+  /* Output cards */
+  .output-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .output-card { background: white; border: 1px solid #B5C8DC; border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .output-card .oc-title { font-size: 11.5px; font-weight: 700; color: #2C4A6E; margin-bottom: 3px; line-height: 1.35; }
+  .output-card .oc-sub { font-size: 10.5px; color: #5C7A96; line-height: 1.4; }
+  .output-card.flag { border-color: #C0A87A; }
+  .output-card.flag .oc-title { color: #5C3A1C; }
+  .output-card.flag .oc-sub { color: #7A5A3A; }
+
+  /* Parameterized note */
+  .param-note { margin-top: 12px; background: white; border-left: 3px solid #7A9EC0; border-radius: 0 6px 6px 0; padding: 10px 14px; font-size: 12px; color: #2C3E50; line-height: 1.6; }
+  .param-note strong { color: #1D3A5C; }
+
+  /* Review */
+  .review-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .review-option { border-radius: 6px; padding: 10px 14px; font-size: 12px; line-height: 1.5; }
+  .review-option.yes { background: white; border: 1px solid #C0A87A; color: #4A3010; }
+  .review-option.no  { background: white; border: 1px solid #7A9E7A; color: #1C3A1C; }
+  .review-option strong { display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: 0.4px; }
+  .review-option.yes strong { color: #8B5E2E; }
+  .review-option.no  strong { color: #4A7C59; }
+
+  .done-box { text-align: center; font-size: 14px; font-weight: 700; padding: 16px 24px; color: #1C3A1C; }
+  .arrow { display: flex; justify-content: center; align-items: center; height: 32px; color: #8E9EAB; font-size: 22px; user-select: none; }
+
+  .legend { display: flex; justify-content: center; gap: 20px; margin-top: 36px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #4A5A6A; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<h1>PAAP &mdash; End-to-End Process Flow</h1>
+<p class="subtitle">From RRH Data to Morning Assignment Plan</p>
+
+<div class="flow">
+
+  <!-- PERIODIC BAND -->
+  <div class="periodic-band">
+    <div class="band-label">Periodic Task &mdash; Once per Semester</div>
+    <p>Clinical team reviews and updates: <span>Clinical priority weights</span> &middot; <span>Hospitalist capacity limits</span> &middot; <span>Each hospitalist's area of practice</span> &middot; <span>Unit-to-unit travel distances</span></p>
+  </div>
+
+  <!-- STEP 1: PULL DATA -->
+  <div class="step step-data">
+    <div class="step-label">Step 1</div>
+    <div class="step-title">Pull Data from RRH Systems</div>
+    <div class="data-cols">
+      <div class="data-col">
+        <div class="data-col-title">Daily Data &mdash; from RRH API</div>
+        <ul>
+          <li>New patient admissions and diagnoses</li>
+          <li>Existing patient panels (carry-over)</li>
+          <li>Hospitalist availability tonight</li>
+          <li>Patient acuity scores</li>
+          <li>Unit locations</li>
+        </ul>
+      </div>
+      <div class="data-col ref">
+        <div class="data-col-title">Reference Data &mdash; pre-loaded</div>
+        <ul>
+          <li>Hospitalist capacity limits</li>
+          <li>Each hospitalist's area of practice</li>
+          <li>Unit-to-unit travel distances</li>
+          <li>Clinical priority weights</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <!-- STEP 2: LOAD -->
+  <div class="step step-load">
+    <div class="step-label">Step 2</div>
+    <div class="step-title">Load All Inputs into PAAP Model</div>
+    <div class="step-sub">The model is parameterized, not hard-coded. A new daily data instance is loaded each night without any changes to the underlying formulation.</div>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <!-- STEP 3: AHP-SGP -->
+  <div class="step step-model">
+    <div class="step-label">Step 3 &mdash; Optimization Engine</div>
+    <div class="step-title">AHP-SGP: Solve 6 Clinical Goals in Priority Sequence</div>
+
+    <div class="method-explain">
+      <div class="method-card">
+        <div class="mc-title">AHP &mdash; Analytic Hierarchy Process</div>
+        <div class="mc-body">Converts expert clinical judgment into a structured set of priority weights, determining the <strong>relative importance of each clinical goal</strong> before optimization begins.</div>
+      </div>
+      <div class="method-card">
+        <div class="mc-title">SGP &mdash; Sequential Goal Programming</div>
+        <div class="mc-body">Solves each clinical goal <strong>one at a time in priority order</strong>, locking in the result before the next goal begins. Higher-priority decisions are never undone by lower-priority ones.</div>
+      </div>
+    </div>
+
+    <div class="stages-grid">
+      <div class="stage-card s1"><div class="stage-num">Stage 1</div><div class="stage-name">Continuity of Care</div></div>
+      <div class="stage-card s2"><div class="stage-num">Stage 2</div><div class="stage-name">Workload Balance</div></div>
+      <div class="stage-card s3"><div class="stage-num">Stage 3</div><div class="stage-name">Clinical Alignment</div></div>
+      <div class="stage-card s4"><div class="stage-num">Stage 4</div><div class="stage-name">Cascade Prevention</div></div>
+      <div class="stage-card s5"><div class="stage-num">Stage 5</div><div class="stage-name">Capacity Management</div></div>
+      <div class="stage-card s6"><div class="stage-num">Stage 6</div><div class="stage-name">Travel Efficiency</div></div>
+    </div>
+    <div class="lock-note">Each goal solved and locked before the next begins &mdash; completes in under 5 minutes</div>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <!-- STEP 4: OUTPUT -->
+  <div class="step step-output">
+    <div class="step-label">Step 4</div>
+    <div class="step-title">Generate Assignment Plan and Reports</div>
+    <div class="output-cards">
+      <div class="output-card"><div class="oc-title">Patient-to-Hospitalist Assignment Plan</div><div class="oc-sub">Complete nightly roster</div></div>
+      <div class="output-card"><div class="oc-title">Acuity-Weighted Workload Report</div><div class="oc-sub">Per hospitalist breakdown</div></div>
+      <div class="output-card"><div class="oc-title">Clinical Alignment Score</div><div class="oc-sub">Area of practice match quality</div></div>
+      <div class="output-card flag"><div class="oc-title">Reassignment Flag Report</div><div class="oc-sub">Disrupted patients flagged for review</div></div>
+    </div>
+    <div class="param-note">Output is generated in formats readable by <strong>Excel and other visualization tools</strong>, enabling the night team to review, evaluate, and override any assignment before morning rounds begin.</div>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <!-- STEP 5: REVIEW -->
+  <div class="step step-review">
+    <div class="step-label">Step 5</div>
+    <div class="step-title">Night Team Reviews the Plan</div>
+    <div class="review-row">
+      <div class="review-option yes"><strong>Override Needed</strong>Team adjusts one or more assignments manually, then re-approves the updated plan.</div>
+      <div class="review-option no"><strong>No Override Needed</strong>Plan approved as generated. Attending teams briefed and ready for rounds.</div>
+    </div>
+  </div>
+
+  <div class="arrow">&#8595;</div>
+
+  <!-- DONE -->
+  <div class="step step-done">
+    <div class="done-box">&#10003;&ensp;Assignment Plan Live &mdash; Attending Teams Ready for Morning Rounds</div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#C8965A;"></div>Periodic Setup</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#7A9EC0;"></div>Data / Input</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#7A9E7A;"></div>Optimization</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#9A85C0;"></div>Clinical Goal</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#B8906A;"></div>Review / Approval</div>
+</div>
+
+</body>
+</html>
