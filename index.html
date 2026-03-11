@@ -28,6 +28,13 @@
   .step-output { background: #EAF0F8; border: 1.5px solid #7A9EC0; color: #1D3A5C; }
   .step-review { background: #F5EEE8; border: 1.5px solid #B8906A; color: #3D2B1A; }
   .step-done   { background: #EEF3EE; border: 2px solid #4A7C59; color: #1C3A1C; }
+  .step-deploy { background: #EAF0F8; border: 1.5px solid #4A7C8E; color: #1C2E3A; }
+
+  /* Deploy cols */
+  .deploy-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .deploy-col { background: white; border-radius: 6px; padding: 12px 14px; border: 1px solid #A8C4D8; }
+  .deploy-col-title { font-size: 11px; font-weight: 700; color: #1D3A5C; margin-bottom: 6px; letter-spacing: 0.3px; }
+  .deploy-col-body { font-size: 12px; color: #344A5E; line-height: 1.6; }
 
   /* Two-col data split */
   .data-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
@@ -99,7 +106,7 @@
 
   <!-- PERIODIC BAND -->
   <div class="periodic-band">
-    <div class="band-label">Periodic Task &mdash; Once per Semester</div>
+    <div class="band-label">Periodic Task &mdash; Quarterly Review</div>
     <p>Clinical team reviews and updates: <span>Clinical priority weights</span> &middot; <span>Hospitalist capacity limits</span> &middot; <span>Each hospitalist's area of practice</span> &middot; <span>Unit-to-unit travel distances</span></p>
   </div>
 
@@ -160,7 +167,7 @@
     <div class="stages-grid">
       <div class="stage-card s1"><div class="stage-num">Stage 1</div><div class="stage-name">Continuity of Care</div></div>
       <div class="stage-card s2"><div class="stage-num">Stage 2</div><div class="stage-name">Workload Balance</div></div>
-      <div class="stage-card s3"><div class="stage-num">Stage 3</div><div class="stage-name">Clinical Alignment</div></div>
+      <div class="stage-card s3"><div class="stage-num">Stage 3</div><div class="stage-name">Practice Fit Score</div></div>
       <div class="stage-card s4"><div class="stage-num">Stage 4</div><div class="stage-name">Cascade Prevention</div></div>
       <div class="stage-card s5"><div class="stage-num">Stage 5</div><div class="stage-name">Capacity Management</div></div>
       <div class="stage-card s6"><div class="stage-num">Stage 6</div><div class="stage-name">Travel Efficiency</div></div>
@@ -177,8 +184,8 @@
     <div class="output-cards">
       <div class="output-card"><div class="oc-title">Patient-to-Hospitalist Assignment Plan</div><div class="oc-sub">Complete nightly roster</div></div>
       <div class="output-card"><div class="oc-title">Acuity-Weighted Workload Report</div><div class="oc-sub">Per hospitalist breakdown</div></div>
-      <div class="output-card"><div class="oc-title">Clinical Alignment Score</div><div class="oc-sub">Area of practice match quality</div></div>
-      <div class="output-card flag"><div class="oc-title">Reassignment Flag Report</div><div class="oc-sub">Disrupted patients flagged for review</div></div>
+      <div class="output-card"><div class="oc-title">Practice Fit Score</div><div class="oc-sub">Match between patient admission reason and hospitalist area of practice</div></div>
+      <div class="output-card flag"><div class="oc-title">Disrupted Patient Report</div><div class="oc-sub">Existing patients reassigned due to hospitalist unavailability</div></div>
     </div>
     <div class="param-note">Output is generated in formats readable by <strong>Excel and other visualization tools</strong>, enabling the night team to review, evaluate, and override any assignment before morning rounds begin.</div>
   </div>
@@ -197,7 +204,22 @@
 
   <div class="arrow">&#8595;</div>
 
-  <!-- DONE -->
+  <!-- STEP 6: DEPLOYMENT -->
+  <div class="step step-deploy">
+    <div class="step-label">Step 6 &mdash; Deployment</div>
+    <div class="step-title">Finalize and Distribute Assignment Plan</div>
+    <div class="deploy-cols">
+      <div class="deploy-col">
+        <div class="deploy-col-title">Output Export</div>
+        <div class="deploy-col-body">Finalized assignment plan downloaded in the desired format — Excel, CSV, or structured data file — for records and local review.</div>
+      </div>
+      <div class="deploy-col">
+        <div class="deploy-col-title">RRH System Integration</div>
+        <div class="deploy-col-body">Assignment file pushed to RRH front-end systems, making the plan visible to attending teams across all units before morning rounds begin.</div>
+      </div>
+    </div>
+  </div>
+
   <div class="step step-done">
     <div class="done-box">&#10003;&ensp;Assignment Plan Live &mdash; Attending Teams Ready for Morning Rounds</div>
   </div>
@@ -210,6 +232,7 @@
   <div class="legend-item"><div class="legend-dot" style="background:#7A9E7A;"></div>Optimization</div>
   <div class="legend-item"><div class="legend-dot" style="background:#9A85C0;"></div>Clinical Goal</div>
   <div class="legend-item"><div class="legend-dot" style="background:#B8906A;"></div>Review / Approval</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#4A7C8E;"></div>Deployment</div>
 </div>
 
 </body>
